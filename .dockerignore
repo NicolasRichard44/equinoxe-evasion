@@ -1,0 +1,13 @@
+.git
+.github
+.angular
+.vscode
+node_modules
+dist
+out
+server
+*.log
+.env*
+Dockerfile
+docker-compose.yml
+netlify.toml
