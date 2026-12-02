@@ -1,10 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
-
-interface FaqItem {
-  question: string;
-  answer: string;
-}
+import { SITE_DATA } from '../../data/site-data';
 
 @Component({
   selector: 'app-faq',
@@ -16,7 +12,7 @@ interface FaqItem {
 
         <!-- Header -->
         <div class="text-center mb-16" appReveal>
-          <p class="font-body text-gold-500 text-xs tracking-[0.5em] uppercase mb-4">Questions fréquentes</p>
+          <p class="font-body text-gold-600 text-xs tracking-[0.5em] uppercase mb-4">Questions fréquentes</p>
           <h2 class="font-heading text-earth-900 text-4xl sm:text-5xl font-light mb-6">
             Tout ce que vous<br><em class="italic text-earth-600">souhaitez savoir</em>
           </h2>
@@ -65,7 +61,7 @@ interface FaqItem {
             href="#contact"
             class="inline-flex items-center gap-3 px-8 py-4 bg-earth-900 text-white text-sm tracking-widest uppercase font-body hover:bg-earth-700 transition-colors duration-300"
           >
-            Posez-nous votre question
+            Posez-moi votre question
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
             </svg>
@@ -82,34 +78,5 @@ export class FaqComponent {
     this.openIndex.update((v) => (v === index ? null : index));
   }
 
-  faqs: FaqItem[] = [
-    {
-      question: 'Faut-il savoir monter à cheval pour participer ?',
-      answer: 'Absolument pas ! Nous accueillons tous les niveaux, du grand débutant au cavalier confirmé. Nos formules "Découverte" et "Stage famille" sont spécialement pensées pour les personnes n\'ayant jamais ou peu monté à cheval. Nos moniteurs diplômés d\'État s\'adaptent à chacun.',
-    },
-    {
-      question: "Quel âge minimum est requis ?",
-      answer: "Les enfants sont acceptés dès l'âge de 6 ans pour les stages familles et activités adaptées. Pour les treks et séjours aventure, nous recommandons un minimum de 10-12 ans. Les adolescents et adultes de tous âges sont les bienvenus.",
-    },
-    {
-      question: 'Quels équipements dois-je apporter ?',
-      answer: "Nous fournissons tout le matériel équestre (casque homologué, gilet de protection, selle, harnachement). Pour vous, nous recommandons des vêtements confortables et solides, des chaussures à talon léger ou des bottes, et une tenue de rechange. Pour les séjours multi-jours, nous vous envoyons une liste détaillée.",
-    },
-    {
-      question: "Les séjours sont-ils assurés ?",
-      answer: "Oui, tous nos séjours incluent une assurance responsabilité civile complète. Nos chevaux sont régulièrement suivis par un vétérinaire. Nous vous recommandons de souscrire à une assurance annulation voyage pour vous couvrir en cas d'imprévu de votre côté.",
-    },
-    {
-      question: 'Comment se déroule la réservation ?',
-      answer: "La réservation se fait en 3 étapes simples : contactez-nous via le formulaire ou par téléphone pour vérifier les disponibilités, nous établissons votre devis personnalisé, puis vous confirmez avec un acompte de 30%. Le solde est dû 15 jours avant votre arrivée.",
-    },
-    {
-      question: 'Quelle est la politique d\'annulation ?',
-      answer: "Annulation jusqu'à 30 jours avant : remboursement intégral. Entre 15 et 30 jours : remboursement à 50%. Moins de 15 jours : l'acompte est conservé mais nous proposons un report sur une autre date disponible. En cas de météo dangereuse, nous reportons sans frais.",
-    },
-    {
-      question: 'Les repas et l\'hébergement sont-ils inclus ?',
-      answer: "Cela dépend de la formule choisie. La formule Découverte inclut une collation. La formule Aventure comprend hébergement en gîte de charme ou bivouac et tous les repas du terroir. La formule Premium propose un hébergement haut de gamme avec restauration gastronomique.",
-    },
-  ];
+  faqs = SITE_DATA.faqs;
 }

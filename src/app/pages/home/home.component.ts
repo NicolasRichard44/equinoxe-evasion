@@ -6,6 +6,9 @@ import { TestimonialsComponent } from '../../components/testimonials/testimonial
 import { PricingComponent } from '../../components/pricing/pricing.component';
 import { FaqComponent } from '../../components/faq/faq.component';
 import { ContactComponent } from '../../components/contact/contact.component';
+import { PresentationComponent } from '../../components/presentation/presentation.component';
+import { GiteComponent } from '../../components/gite/gite.component';
+import { isSectionVisible } from '../../data/sections';
 
 @Component({
   selector: 'app-home',
@@ -18,17 +21,29 @@ import { ContactComponent } from '../../components/contact/contact.component';
     PricingComponent,
     FaqComponent,
     ContactComponent,
+    PresentationComponent,
+    GiteComponent,
   ],
   template: `
     <main>
       <app-hero />
       <app-activities />
+      <app-presentation />
+      <app-gite />
       <app-gallery />
-      <app-testimonials />
-      <app-pricing />
-      <app-faq />
+      @if (show('temoignages')) {
+        <app-testimonials />
+      }
+      @if (show('sejours')) {
+        <app-pricing />
+      }
+      @if (show('faq')) {
+        <app-faq />
+      }
       <app-contact />
     </main>
   `,
 })
-export class HomeComponent {}
+export class HomeComponent {
+  show = isSectionVisible;
+}

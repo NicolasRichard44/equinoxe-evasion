@@ -1,3 +1,15 @@
+/* ─── Polices auto-hébergées (pas d'appel à Google Fonts : RGPD) ─── */
+@import '@fontsource/lora/latin-400.css';
+@import '@fontsource/lora/latin-400-italic.css';
+@import '@fontsource/lora/latin-500.css';
+@import '@fontsource/lora/latin-600.css';
+@import '@fontsource/caveat-brush/latin-400.css';
+@import '@fontsource/lato/latin-300.css';
+@import '@fontsource/lato/latin-300-italic.css';
+@import '@fontsource/lato/latin-400.css';
+@import '@fontsource/lato/latin-400-italic.css';
+@import '@fontsource/lato/latin-700.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -15,6 +27,17 @@
   h1, h2, h3, h4, h5 {
     font-family: theme('fontFamily.heading');
   }
+
+  /* Mots mis en avant dans les titres : écriture au pinceau, comme le logo */
+  :is(h1, h2) em {
+    font-family: theme('fontFamily.script');
+    font-style: normal !important;
+    font-size: 1.15em;
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+
+  ::selection { background: theme('colors.peach.300'); color: theme('colors.earth.900'); }
 
   ::-webkit-scrollbar { width: 6px; }
   ::-webkit-scrollbar-track { background: theme('colors.earth.100'); }
@@ -64,9 +87,9 @@
   .hero-overlay {
     background: linear-gradient(
       to bottom,
-      rgba(15, 10, 5, 0.3) 0%,
-      rgba(15, 10, 5, 0.2) 40%,
-      rgba(15, 10, 5, 0.6) 100%
+      rgba(242, 165, 133, 0.25) 0%,
+      rgba(58, 36, 23, 0.25) 45%,
+      rgba(58, 36, 23, 0.7) 100%
     );
   }
 }

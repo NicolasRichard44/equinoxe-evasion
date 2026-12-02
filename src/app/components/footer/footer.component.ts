@@ -1,30 +1,30 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { SITE_DATA } from '../../data/site-data';
+import { isSectionVisible } from '../../data/sections';
+import { LogoComponent } from '../../shared/logo/logo.component';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, LogoComponent],
   template: `
     <footer class="bg-earth-900 text-white">
 
       <!-- Main Footer -->
       <div class="max-w-7xl mx-auto px-6 lg:px-8 py-20">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
 
           <!-- Brand -->
           <div class="lg:col-span-1">
-            <div class="flex items-center gap-3 mb-6">
-              <span class="text-2xl">🐎</span>
-              <div class="flex flex-col leading-tight">
-                <span class="font-heading text-xl font-semibold tracking-widest text-white">ÉQUINOXE</span>
-                <span class="font-body text-xs tracking-[0.4em] text-white/50 uppercase">Évasion</span>
-              </div>
+            <div class="mb-6">
+              <app-logo [size]="52" />
             </div>
             <p class="font-body text-white/50 text-sm leading-relaxed mb-8">
-              Des aventures équestres authentiques au cœur de la nature française. Vivez l'inoubliable.
+              Accompagnatrice de tourisme équestre indépendante : randonnées, séjours et stages pour vivre l'aventure à cheval.
             </p>
             <!-- Social Links -->
+            @if (socials.length) {
             <div class="flex gap-4">
               @for (social of socials; track social.name) {
                 <a
@@ -38,6 +38,7 @@ import { RouterLink } from '@angular/router';
                 </a>
               }
             </div>
+            }
           </div>
 
           <!-- Navigation -->
@@ -49,6 +50,7 @@ import { RouterLink } from '@angular/router';
                   <a
                     [routerLink]="link.route"
                     [fragment]="link.fragment"
+                    (click)="!link.fragment && scrollToTop()"
                     class="font-body text-white/50 text-sm hover:text-white transition-colors duration-300"
                   >
                     {{ link.label }}
@@ -60,7 +62,7 @@ import { RouterLink } from '@angular/router';
 
           <!-- Activities -->
           <div>
-            <h4 class="font-body text-xs tracking-widest uppercase text-gold-400 mb-6">Nos activités</h4>
+            <h4 class="font-body text-xs tracking-widest uppercase text-gold-400 mb-6">Activités</h4>
             <ul class="space-y-3">
               @for (activity of activityLinks; track activity) {
                 <li>
@@ -68,29 +70,6 @@ import { RouterLink } from '@angular/router';
                 </li>
               }
             </ul>
-          </div>
-
-          <!-- Newsletter -->
-          <div>
-            <h4 class="font-body text-xs tracking-widest uppercase text-gold-400 mb-6">Newsletter</h4>
-            <p class="font-body text-white/50 text-sm leading-relaxed mb-6">
-              Recevez nos inspirations, nos offres exclusives et nos actualités.
-            </p>
-            <form class="flex gap-2" (ngSubmit)="onNewsletterSubmit($event)">
-              <input
-                type="email"
-                placeholder="Votre email"
-                class="flex-1 px-4 py-2.5 bg-white/10 border border-white/20 text-white text-sm font-body placeholder-white/30 focus:outline-none focus:border-gold-400 transition-colors"
-                aria-label="Email newsletter"
-              >
-              <button
-                type="submit"
-                class="px-4 py-2.5 bg-gold-500 text-white text-xs hover:bg-gold-400 transition-colors duration-300"
-                aria-label="S'abonner"
-              >
-                →
-              </button>
-            </form>
           </div>
         </div>
       </div>
@@ -104,7 +83,7 @@ import { RouterLink } from '@angular/router';
           <div class="flex gap-6">
             @for (legal of legalLinks; track legal.label) {
               <a
-                [href]="legal.href"
+                [routerLink]="legal.route"
                 class="font-body text-white/30 text-xs hover:text-white/60 transition-colors duration-300"
               >
                 {{ legal.label }}
@@ -117,40 +96,35 @@ import { RouterLink } from '@angular/router';
   `,
 })
 export class FooterComponent {
-  socials = [
-    { name: 'Facebook', icon: 'f', url: 'https://facebook.com' },
-    { name: 'Instagram', icon: '▣', url: 'https://instagram.com' },
-    { name: 'YouTube', icon: '▷', url: 'https://youtube.com' },
-    { name: 'TikTok', icon: '♪', url: 'https://tiktok.com' },
-  ];
+  socials = SITE_DATA.socials;
 
-  navLinks = [
-    { label: 'Accueil', route: '/', fragment: 'hero' },
-    { label: 'Nos activités', route: '/', fragment: 'activities' },
-    { label: 'Galerie', route: '/', fragment: 'gallery' },
-    { label: 'Témoignages', route: '/', fragment: 'testimonials' },
-    { label: 'Tarifs & Séjours', route: '/', fragment: 'pricing' },
+  navLinks: { label: string; route: string; fragment?: string }[] = [
+    { label: 'Accueil', route: '/' },
+    { label: 'Activités', route: '/', fragment: 'activites' },
+    { label: 'Qui sommes-nous', route: '/', fragment: 'presentation' },
+    { label: 'Le gîte des Bleuets', route: '/', fragment: 'gite' },
+    { label: 'Galerie', route: '/', fragment: 'galerie' },
+    { label: 'Témoignages', route: '/', fragment: 'temoignages' },
+    { label: 'Tarifs', route: '/', fragment: 'sejours' },
     { label: 'FAQ', route: '/', fragment: 'faq' },
     { label: 'Contact', route: '/', fragment: 'contact' },
-  ];
+  ].filter((link) => isSectionVisible(link.fragment));
 
   activityLinks = [
-    'Randonnée découverte',
-    'Trek multi-jours',
-    'Séjour premium',
-    'Stage famille',
-    'Stage perfectionnement',
-    'Nuit sous les étoiles',
+    'Balades et randonnées accompagnées',
+    'Randonnée mountain trail',
+    'Week-ends randonnée en itinérance',
+    'Stage : randonner en autonomie',
+    'Gîte et accueil de cavaliers',
   ];
+
+  scrollToTop(): void {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
   legalLinks = [
-    { label: 'Mentions légales', href: '#' },
-    { label: 'Politique de confidentialité', href: '#' },
-    { label: 'CGV', href: '#' },
+    { label: 'Mentions légales', route: '/mentions-legales' },
+    { label: 'Politique de confidentialité', route: '/confidentialite' },
+    { label: 'CGV', route: '/cgv' },
   ];
-
-  onNewsletterSubmit(e: Event): void {
-    e.preventDefault();
-    // In production: connect to newsletter service
-  }
 }

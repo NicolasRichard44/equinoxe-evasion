@@ -1,31 +1,19 @@
 import { Component } from '@angular/core';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
-
-interface Testimonial {
-  name: string;
-  location: string;
-  text: string;
-  rating: number;
-  avatar: string;
-  activity: string;
-}
+import { SITE_DATA } from '../../data/site-data';
 
 @Component({
   selector: 'app-testimonials',
   standalone: true,
   imports: [RevealDirective],
   template: `
-    <section id="testimonials" class="py-28 bg-earth-900 relative overflow-hidden">
-      <!-- Decorative Background -->
-      <div class="absolute inset-0 opacity-5"
-        style="background-image: url('https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?q=80&w=2071'); background-size: cover; background-position: center;">
-      </div>
+    <section id="temoignages" class="py-28 bg-earth-900 relative overflow-hidden">
 
       <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
 
         <!-- Header -->
         <div class="text-center mb-20" appReveal>
-          <p class="font-body text-gold-400 text-xs tracking-[0.5em] uppercase mb-4">Ils nous font confiance</p>
+          <p class="font-body text-gold-400 text-xs tracking-[0.5em] uppercase mb-4">Ils m'ont fait confiance</p>
           <h2 class="font-heading text-white text-4xl sm:text-5xl lg:text-6xl font-light mb-6">
             Leurs <em class="italic text-gold-400">expériences</em>
           </h2>
@@ -78,53 +66,23 @@ interface Testimonial {
         </div>
 
         <!-- Trust Badges -->
-        <div class="mt-20 flex flex-wrap justify-center gap-12 items-center" appReveal>
-          @for (badge of badges; track badge.label) {
-            <div class="flex flex-col items-center gap-2 text-center">
-              <span class="text-3xl">{{ badge.icon }}</span>
-              <span class="font-body text-white/40 text-xs tracking-widest uppercase">{{ badge.label }}</span>
-            </div>
-          }
-        </div>
+        @if (badges.length) {
+          <div class="mt-20 flex flex-wrap justify-center gap-12 items-center" appReveal>
+            @for (badge of badges; track badge.label) {
+              <div class="flex flex-col items-center gap-2 text-center">
+                <span class="text-3xl">{{ badge.icon }}</span>
+                <span class="font-body text-white/40 text-xs tracking-widest uppercase">{{ badge.label }}</span>
+              </div>
+            }
+          </div>
+        }
       </div>
     </section>
   `,
 })
 export class TestimonialsComponent {
-  testimonials: Testimonial[] = [
-    {
-      name: 'Marie-Claire Dupont',
-      location: 'Paris, France',
-      text: "Une expérience qui dépasse tous les mots. La complicité avec le cheval, les paysages à couper le souffle, l'accueil chaleureux de toute l'équipe... Je repars transformée.",
-      rating: 5,
-      avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b5bc?q=80&w=200&auto=format&fit=crop&facepad=3',
-      activity: 'Trek multi-jours 5 jours',
-    },
-    {
-      name: 'Thomas & Julie Berger',
-      location: 'Lyon, France',
-      text: "Nous avons fait le stage famille avec nos deux enfants de 8 et 11 ans. Un souvenir impérissable pour toute la famille ! Les moniteurs sont patients, pédagogues et passionnés.",
-      rating: 5,
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop&facepad=3',
-      activity: 'Stage famille 4 jours',
-    },
-    {
-      name: 'Isabelle Morel',
-      location: 'Bordeaux, France',
-      text: "Le séjour premium a été une révélation. L'hébergement de charme, la gastronomie locale et les sorties à cheval au lever du soleil... C'est exactement ce dont j'avais besoin pour me ressourcer.",
-      rating: 5,
-      avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200&auto=format&fit=crop&facepad=3',
-      activity: 'Séjour premium 7 jours',
-    },
-  ];
-
-  badges = [
-    { icon: '🏅', label: 'Moniteurs diplômés d\'État' },
-    { icon: '🌿', label: 'Éco-responsable' },
-    { icon: '🛡️', label: 'Assurance incluse' },
-    { icon: '⭐', label: '4.9/5 sur 200+ avis' },
-    { icon: '🇫🇷', label: 'Made in France' },
-  ];
+  testimonials = SITE_DATA.testimonials;
+  badges = SITE_DATA.badges;
 
   getStars(rating: number): number[] {
     return Array(rating).fill(0);

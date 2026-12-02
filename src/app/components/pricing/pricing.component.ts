@@ -1,34 +1,23 @@
 import { Component } from '@angular/core';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
-
-interface Package {
-  name: string;
-  subtitle: string;
-  price: string;
-  period: string;
-  description: string;
-  features: string[];
-  cta: string;
-  highlighted: boolean;
-  tag?: string;
-}
+import { SITE_DATA } from '../../data/site-data';
 
 @Component({
   selector: 'app-pricing',
   standalone: true,
   imports: [RevealDirective],
   template: `
-    <section id="pricing" class="py-28 bg-cream">
+    <section id="sejours" class="py-28 bg-cream">
       <div class="max-w-7xl mx-auto px-6 lg:px-8">
 
         <!-- Header -->
         <div class="text-center mb-20" appReveal>
-          <p class="font-body text-gold-500 text-xs tracking-[0.5em] uppercase mb-4">Nos formules</p>
+          <p class="font-body text-gold-600 text-xs tracking-[0.5em] uppercase mb-4">Tarifs</p>
           <h2 class="font-heading text-earth-900 text-4xl sm:text-5xl lg:text-6xl font-light mb-6">
             Choisissez votre <em class="italic text-earth-600">évasion</em>
           </h2>
           <p class="font-body text-earth-600 text-lg max-w-2xl mx-auto font-light">
-            Des formules transparentes, tout inclus. Équipement, encadrement professionnel, hébergement et restauration selon la formule choisie.
+            Des formules claires, adaptables selon votre projet, vos dates et votre groupe.
           </p>
           <div class="w-16 h-px bg-gold-400 mx-auto mt-8"></div>
         </div>
@@ -46,7 +35,7 @@ interface Package {
               <!-- Tag -->
               @if (pkg.tag) {
                 <div class="absolute -top-4 left-1/2 -translate-x-1/2">
-                  <span class="bg-gold-500 text-white text-xs px-4 py-1.5 tracking-widest uppercase font-body">
+                  <span class="bg-gold-600 text-white text-xs px-4 py-1.5 tracking-widest uppercase font-body">
                     {{ pkg.tag }}
                   </span>
                 </div>
@@ -95,7 +84,7 @@ interface Package {
               <a
                 href="#contact"
                 [class]="pkg.highlighted
-                  ? 'block text-center py-4 bg-gold-500 text-white text-sm tracking-widest uppercase font-body hover:bg-gold-400 transition-colors duration-300'
+                  ? 'block text-center py-4 bg-gold-600 text-white text-sm tracking-widest uppercase font-body hover:bg-gold-500 transition-colors duration-300'
                   : 'block text-center py-4 border border-earth-300 text-earth-800 text-sm tracking-widest uppercase font-body hover:bg-earth-900 hover:text-white hover:border-earth-900 transition-all duration-300'"
               >
                 {{ pkg.cta }}
@@ -106,69 +95,12 @@ interface Package {
 
         <!-- Disclaimer -->
         <p class="text-center mt-12 font-body text-earth-500 text-sm" appReveal>
-          Tous nos séjours sont personnalisables. Contactez-nous pour un devis sur mesure selon vos dates et votre groupe.
+          Chaque sortie peut être adaptée. Contactez-moi pour un devis sur mesure.
         </p>
       </div>
     </section>
   `,
 })
 export class PricingComponent {
-  packages: Package[] = [
-    {
-      name: 'Découverte',
-      subtitle: 'Premier contact',
-      price: '89€',
-      period: '/ personne',
-      description: 'Demi-journée ou journée complète',
-      features: [
-        'Accueil et prise en main du cheval',
-        'Balade guidée en nature (2h-4h)',
-        'Casque et équipement fournis',
-        'Encadrement moniteur diplômé',
-        'Collation de bienvenue',
-        'Photos souvenir incluses',
-      ],
-      cta: 'Réserver',
-      highlighted: false,
-    },
-    {
-      name: 'Aventure',
-      subtitle: 'Le choix idéal',
-      price: '490€',
-      period: '/ personne',
-      description: 'Séjour de 3 jours / 2 nuits',
-      features: [
-        'Tout inclus (hébergement + repas)',
-        'Randonnée itinérante 3 jours',
-        'Bivouac ou gîte de charme',
-        'Guide nature expert local',
-        'Équipement complet fourni',
-        'Repas du terroir & petit-déjeuner',
-        'Assurance complète',
-        'Transferts inclus',
-      ],
-      cta: 'Réserver ce séjour',
-      highlighted: true,
-      tag: 'Le plus populaire',
-    },
-    {
-      name: 'Premium',
-      subtitle: 'L\'expérience ultime',
-      price: '1 290€',
-      period: '/ personne',
-      description: 'Séjour de 7 jours / 6 nuits',
-      features: [
-        'Hébergement haut de gamme',
-        'Trek itinérant 7 jours',
-        'Gastronomie locale raffinée',
-        'Guide dédié & photographe',
-        'Accès SPA et détente',
-        'Vins et spiritueux locaux',
-        'Transferts privés inclus',
-        'Personnalisation totale du séjour',
-      ],
-      cta: 'Nous contacter',
-      highlighted: false,
-    },
-  ];
+  packages = SITE_DATA.packages;
 }

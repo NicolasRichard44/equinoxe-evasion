@@ -1,3 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <text y=".9em" font-size="90">🐎</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2a585"/><stop offset="1" stop-color="#fcd9c6"/></linearGradient>
+  <clipPath id="disc"><circle cx="32" cy="32" r="28"/></clipPath></defs>
+  <g clip-path="url(#disc)"><rect width="64" height="64" fill="url(#sky)"/><circle cx="40" cy="31" r="8" fill="#fff4e4"/>
+  <path d="M0 36 Q16 30 32 35 T64 33 V64 H0Z" fill="#c9773a"/><path d="M0 42 Q20 37 36 42 T64 41 V64 H0Z" fill="#e3a35a"/>
+  <path d="M0 50 Q22 45 40 50 T64 49 V64 H0Z" fill="#b0601f"/><path d="M30 64 C33 56 38 50 46 43 L48 44 C42 50 38 56 36 64Z" fill="#fde8dc" opacity=".8"/></g>
+  <circle cx="32" cy="32" r="28.5" fill="none" stroke="#3a2417" stroke-width="3"/></svg>

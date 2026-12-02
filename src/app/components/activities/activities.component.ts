@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 
 interface Activity {
-  icon: string;
   title: string;
   description: string;
   duration: string;
@@ -16,25 +15,25 @@ interface Activity {
   standalone: true,
   imports: [RevealDirective],
   template: `
-    <section id="activities" class="py-28 bg-warm-white">
+    <section id="activites" class="py-28 bg-warm-white">
       <div class="max-w-7xl mx-auto px-6 lg:px-8">
 
         <!-- Section Header -->
         <div class="text-center mb-20" appReveal>
-          <p class="font-body text-gold-500 text-xs tracking-[0.5em] uppercase mb-4">
-            Ce que nous proposons
+          <p class="font-body text-gold-600 text-xs tracking-[0.5em] uppercase mb-4">
+            Ce que je propose
           </p>
           <h2 class="font-heading text-earth-900 text-4xl sm:text-5xl lg:text-6xl font-light mb-6">
-            Nos <em class="italic text-earth-600">aventures</em>
+            Les <em class="italic text-gold-600">aventures</em>
           </h2>
           <p class="font-body text-earth-600 text-lg max-w-2xl mx-auto font-light">
-            De la balade contemplative au trek multi-jours, chaque expérience est conçue pour vous connecter profondément avec la nature et votre monture.
+            Des randonnées en petit groupe, avec votre cheval ou l'un des miens, dans le respect des équidés et avec bienveillance. Les dates sont annoncées sur Instagram, et je propose aussi des sorties à la demande.
           </p>
           <div class="w-16 h-px bg-gold-400 mx-auto mt-8"></div>
         </div>
 
         <!-- Activities Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
           @for (activity of activities; track activity.title; let i = $index) {
             <article
               appReveal
@@ -42,23 +41,22 @@ interface Activity {
               class="group relative bg-white overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-earth-900/10 transition-all duration-500 hover:-translate-y-2"
             >
               <!-- Image -->
-              <div class="relative h-64 overflow-hidden">
+              <div class="relative h-72 overflow-hidden">
                 <img
                   [src]="activity.image"
                   [alt]="activity.title"
                   loading="lazy"
-                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  class="w-full h-full object-cover object-[center_30%] transition-transform duration-700 group-hover:scale-110"
                 >
                 <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                 <!-- Tag -->
-                <span class="absolute top-4 left-4 bg-gold-500 text-white text-xs px-3 py-1 tracking-widest uppercase font-body">
+                <span class="absolute top-4 left-4 bg-gold-600 text-white text-xs px-3 py-1 tracking-widest uppercase font-body">
                   {{ activity.tag }}
                 </span>
               </div>
 
               <!-- Content -->
               <div class="p-8">
-                <div class="text-3xl mb-4">{{ activity.icon }}</div>
                 <h3 class="font-heading text-earth-900 text-2xl mb-3">
                   {{ activity.title }}
                 </h3>
@@ -95,77 +93,56 @@ interface Activity {
       </div>
 
       <!-- Nature Banner -->
-      <div
-        class="mt-28 relative py-32 parallax-bg"
-        style="background-image: url('https://images.unsplash.com/photo-1475113548554-5a36f1f523d6?q=80&w=1887&auto=format&fit=crop');"
-      >
-        <div class="absolute inset-0 bg-earth-900/70"></div>
+      <div class="mt-28 relative py-32 bg-earth-900 overflow-hidden">
+        <svg class="absolute bottom-0 left-0 w-full h-32 opacity-40" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 60 C300 20 560 40 820 70 S1260 90 1440 50 V160 H0Z" fill="#b0601f"/>
+          <path d="M0 110 C320 80 640 95 900 120 S1300 130 1440 105 V160 H0Z" fill="#6a3e25"/>
+        </svg>
         <div class="relative z-10 max-w-4xl mx-auto px-6 text-center" appReveal>
-          <p class="font-body text-gold-400 text-xs tracking-[0.5em] uppercase mb-6">Notre philosophie</p>
+          <p class="font-body text-gold-400 text-xs tracking-[0.5em] uppercase mb-6">Ma philosophie</p>
           <blockquote class="font-heading text-white text-3xl sm:text-4xl lg:text-5xl font-light italic leading-relaxed">
-            "Le cheval n'est pas un simple moyen de transport —<br> c'est un partenaire de vie, un miroir de l'âme."
+            « Ma passion est très simple :<br> parcourir les chemins à cheval. »
           </blockquote>
-          <p class="font-body text-white/60 mt-6 tracking-widest uppercase text-sm">— L'équipe Équinoxe Évasion</p>
+          <p class="font-body text-white/60 mt-6 tracking-widest uppercase text-sm">— Chloé</p>
         </div>
       </div>
     </section>
   `,
 })
 export class ActivitiesComponent {
+  // D'après les publications Instagram : à faire valider par Chloé.
   activities: Activity[] = [
     {
-      icon: '🌄',
-      title: 'Randonnée de découverte',
-      description: 'Explorez les sentiers boisés et les panoramas époustouflants à cheval. Idéal pour les débutants et les cavaliers occasionnels souhaitant une initiation en douceur.',
-      duration: 'Demi-journée',
-      level: 'Tous niveaux',
-      image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=1887&auto=format&fit=crop',
-      tag: 'Découverte',
+      title: 'Balades et randonnées accompagnées',
+      description: "Une demi-journée ou une journée sur les chemins autour de Violay, avec votre cheval ou l'un des miens. Sorties à la demande, seul, entre amis ou en famille.",
+      duration: 'Demi-journée ou journée',
+      level: 'Selon votre niveau',
+      image: 'images/photos/balade-foret.jpg',
+      tag: 'À la demande',
     },
     {
-      icon: '🏕️',
-      title: 'Trek multi-jours',
-      description: "Partez pour une aventure de 3 à 7 jours à travers des paysages variés. Bivouac sous les étoiles, repas au coin du feu et connexion totale avec la nature.",
-      duration: '3 à 7 jours',
-      level: 'Intermédiaire',
-      image: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1774&auto=format&fit=crop',
-      tag: 'Aventure',
+      title: 'Randonnée mountain trail',
+      description: "Deux jours de randonnée depuis Violay : passage par la tour Matagrin (1 004 m, vue à 360°), parcours de mountain trail et pause au bord d'un étang. Nuit au gîte, chevaux en paddock.",
+      duration: '2 jours',
+      level: 'Petit groupe',
+      image: 'images/photos/rando-chemin.jpg',
+      tag: 'Week-end',
     },
     {
-      icon: '🌸',
-      title: 'Séjour équestre premium',
-      description: 'Un séjour complet alliant équitation, gastronomie locale et hébergement de charme. Pour ceux qui veulent vivre l\'équitation comme une expérience de luxe.',
-      duration: '5 à 10 jours',
-      level: 'Confirmé',
-      image: 'https://images.unsplash.com/photo-1617714651610-7da24d2f37b6?q=80&w=1887&auto=format&fit=crop',
-      tag: 'Premium',
+      title: 'Week-ends randonnée en itinérance',
+      description: "Des parcours roulants et de jolis points de vue, une soirée conviviale avec dégustation de produits régionaux et une nuit dans un gîte de charme, comme en Charolais.",
+      duration: '2 jours',
+      level: 'À l’aise aux 3 allures',
+      image: 'images/photos/chloe-nini-pre.jpg',
+      tag: 'Itinérance',
     },
     {
-      icon: '👨‍👩‍👧',
-      title: 'Stage famille',
-      description: "Un programme spécialement conçu pour les familles avec enfants dès 6 ans. Apprentissage ludique, promenades adaptées et moments de complicité inoubliables.",
-      duration: '2 à 5 jours',
-      level: 'Famille',
-      image: 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=1974&auto=format&fit=crop',
-      tag: 'Famille',
-    },
-    {
-      icon: '🎯',
-      title: 'Stage perfectionnement',
-      description: 'Progressez avec nos moniteurs diplômés d\'État. Travail en manège, extérieur et cours personnalisés pour affiner votre technique et votre harmonie avec le cheval.',
-      duration: '3 à 7 jours',
-      level: 'Avancé',
-      image: 'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?q=80&w=1965&auto=format&fit=crop',
+      title: 'Stage : randonner en autonomie',
+      description: "Deux jours pour partir sereinement avec son cheval : sécurité, préparation physique du cheval, lecture de carte, préparation de l'itinéraire et choix du matériel. Venez avec votre cheval, nuit possible au gîte.",
+      duration: '2 jours',
+      level: 'Pour oser partir',
+      image: 'images/photos/complicite-pre.jpg',
       tag: 'Formation',
-    },
-    {
-      icon: '🌙',
-      title: 'Nuit sous les étoiles',
-      description: "Une expérience magique et unique : partez en soirée à cheval, observez le coucher du soleil depuis les crêtes et revenez à la lueur des torches.",
-      duration: '1 soirée',
-      level: 'Intermédiaire',
-      image: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=1887&auto=format&fit=crop',
-      tag: 'Unique',
     },
   ];
 }

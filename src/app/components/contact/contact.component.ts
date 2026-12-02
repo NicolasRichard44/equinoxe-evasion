@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
+import { SITE_DATA } from '../../data/site-data';
 
 const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/5d9533549929730f1f2387d3b6845d00';
 
@@ -22,13 +23,13 @@ interface ContactForm {
 
         <!-- Header -->
         <div class="text-center mb-20" appReveal>
-          <p class="font-body text-gold-500 text-xs tracking-[0.5em] uppercase mb-4">Parlons de votre projet</p>
+          <p class="font-body text-gold-600 text-xs tracking-[0.5em] uppercase mb-4">Parlons de votre projet</p>
           <h2 class="font-heading text-earth-900 text-4xl sm:text-5xl lg:text-6xl font-light mb-6">
             Prêt pour votre <em class="italic text-earth-600">aventure ?</em>
           </h2>
           <p class="font-body text-earth-600 text-lg max-w-2xl mx-auto font-light">
-            Chaque aventure commence par une conversation. Parlez-nous de votre projet
-            et nous créons l'expérience qui vous correspond.
+            Chaque aventure commence par une conversation. Parlez-moi de votre projet
+            et je vous propose la sortie qui vous correspond.
           </p>
           <div class="w-16 h-px bg-gold-400 mx-auto mt-8"></div>
         </div>
@@ -38,7 +39,7 @@ interface ContactForm {
           <!-- Left: Info -->
           <div class="lg:col-span-2 space-y-10" appReveal direction="left">
             <div>
-              <h3 class="font-heading text-earth-900 text-2xl mb-6">Nos coordonnées</h3>
+              <h3 class="font-heading text-earth-900 text-2xl mb-6">Coordonnées</h3>
               <ul class="space-y-6">
                 @for (info of contactInfo; track info.label) {
                   <li class="flex items-start gap-4">
@@ -55,7 +56,7 @@ interface ContactForm {
             </div>
 
             <div class="bg-earth-900 p-8">
-              <h4 class="font-heading text-white text-xl mb-4">Nos horaires</h4>
+              <h4 class="font-heading text-white text-xl mb-4">Disponibilités</h4>
               @for (hour of hours; track hour.day) {
                 <div class="flex justify-between py-2 border-b border-white/10 last:border-0">
                   <span class="font-body text-white/60 text-sm">{{ hour.day }}</span>
@@ -77,7 +78,7 @@ interface ContactForm {
                 </div>
                 <h3 class="font-heading text-earth-900 text-3xl mb-4">Message envoyé !</h3>
                 <p class="font-body text-earth-600 text-lg mb-8">
-                  Merci pour votre message. Nous vous répondrons dans les 24 heures.
+                  Merci pour votre message ! Je vous réponds au plus vite.
                 </p>
                 <button (click)="reset()"
                   class="text-gold-600 font-body text-sm tracking-widest uppercase underline hover:text-gold-500 transition-colors">
@@ -143,7 +144,7 @@ interface ContactForm {
                   <textarea id="message" name="message"
                     [(ngModel)]="form.message" required rows="6"
                     class="w-full px-4 py-3 border border-earth-200 bg-white font-body text-earth-900 text-sm focus:outline-none focus:border-gold-500 transition-colors duration-300 resize-none"
-                    placeholder="Parlez-nous de votre projet, de vos attentes..."></textarea>
+                    placeholder="Parlez-moi de votre projet, de vos envies..."></textarea>
                 </div>
 
                 <!-- Bouton -->
@@ -193,10 +194,10 @@ export class ContactComponent {
   };
 
   contactInfo = [
-    { icon: '📍', label: 'Adresse', value: '123 Chemin des Écuries, 12345 Nature-sur-Bois' },
-    { icon: '📞', label: 'Téléphone', value: '+33 5 00 00 00 00' },
-    { icon: '✉️', label: 'Email', value: 'contact@equinoxe-evasion.fr' },
-  ];
+    { icon: '📍', label: 'Adresse', value: SITE_DATA.contact.address },
+    { icon: '📞', label: 'Téléphone', value: SITE_DATA.contact.phone },
+    { icon: '✉️', label: 'Email', value: SITE_DATA.contact.email },
+  ].filter((info): info is { icon: string; label: string; value: string } => !!info.value);
 
   hours = [
     { day: 'Lundi – Vendredi', time: '9h – 19h' },
@@ -213,7 +214,8 @@ export class ContactComponent {
   private sendForm(): void {
     const payload = {
       _subject:  'Nouvelle demande de contact — Équinoxe Évasion',
-      _captcha:  'true',
+      _template: 'table',
+      _replyto:  this.form.email,
       _honey:    this.form.website, // honeypot
       firstName: this.form.firstName,
       lastName:  this.form.lastName,
@@ -226,7 +228,10 @@ export class ContactComponent {
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body:    JSON.stringify(payload),
     })
-      .then(res => res.ok ? this.state.set('success') : Promise.reject(res))
+      // FormSubmit peut répondre 200 avec { success: "false" } (formulaire non activé, spam détecté…)
+      .then(res => (res.ok ? res.json() : Promise.reject(res)))
+      .then((data: { success?: string | boolean }) =>
+        String(data?.success) === 'true' ? this.state.set('success') : Promise.reject(data))
       .catch(() => {
         this.errorMessage.set('Une erreur est survenue. Veuillez réessayer.');
         this.state.set('error');

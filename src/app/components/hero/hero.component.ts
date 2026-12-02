@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { SITE_DATA } from '../../data/site-data';
 
 @Component({
   selector: 'app-hero',
@@ -7,66 +8,73 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink],
   template: `
     <section
-      id="hero"
-      class="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden"
+      id="accueil"
+      class="relative min-h-screen pt-28 pb-40 lg:pb-48 flex items-center overflow-hidden bg-gradient-to-b from-peach-400 via-peach-200 to-earth-50"
     >
-      <!-- Background Image with Parallax -->
-      <div
-        class="absolute inset-0 parallax-bg"
-        style="background-image: url('https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?q=80&w=2071&auto=format&fit=crop');"
-      ></div>
+      <!-- Soleil -->
+      <div class="absolute left-1/2 lg:left-[62%] top-[22%] -translate-x-1/2 w-72 h-72 lg:w-[30rem] lg:h-[30rem] rounded-full bg-[#fff4e4]/70 blur-2xl"></div>
 
-      <!-- Overlay -->
-      <div class="absolute inset-0 hero-overlay"></div>
+      <!-- Champs (comme le logo) -->
+      <svg class="absolute bottom-0 left-0 w-full h-40 lg:h-56" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 70 C240 20 480 40 720 70 S1200 110 1440 60 V220 H0Z" fill="#e3a35a"/>
+        <path d="M0 120 C300 80 560 100 820 130 S1260 150 1440 115 V220 H0Z" fill="#c9773a"/>
+        <path d="M0 170 C320 140 640 150 900 175 S1300 185 1440 165 V220 H0Z" fill="#fff6f0"/>
+      </svg>
 
-      <!-- Content -->
-      <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
-        <!-- Eyebrow -->
-        <p class="font-body text-gold-400 text-xs tracking-[0.5em] uppercase mb-6 animate-[fadeInDown_1s_ease_0.2s_both]">
-          Randonnées Équestres &amp; Aventures Nature
-        </p>
-
-        <!-- Main Heading -->
-        <h1 class="font-heading text-white text-5xl sm:text-6xl lg:text-8xl font-light leading-none mb-6 animate-[fadeInDown_1s_ease_0.4s_both]">
-          Vivez l'aventure<br>
-          <em class="italic text-gold-400">au galop</em>
-        </h1>
-
-        <!-- Subtitle -->
-        <p class="font-body text-white/75 text-lg sm:text-xl font-light max-w-2xl mx-auto mb-10 animate-[fadeInUp_1s_ease_0.6s_both]">
-          Partez à la découverte de paysages sauvages à cheval. Des expériences équestres d'exception, pensées pour les âmes aventurières.
-        </p>
-
-        <!-- CTA Buttons -->
-        <div class="flex flex-col sm:flex-row gap-4 justify-center animate-[fadeInUp_1s_ease_0.8s_both]">
-          <a
-            routerLink="/"
-            fragment="activities"
-            class="group inline-flex items-center gap-3 px-10 py-4 bg-gold-500 text-white text-sm tracking-widest uppercase font-body hover:bg-gold-400 transition-all duration-300 hover:gap-5"
-          >
-            Découvrir nos séjours
-            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-            </svg>
-          </a>
-          <a
-            routerLink="/"
-            fragment="contact"
-            class="inline-flex items-center gap-3 px-10 py-4 border border-white/50 text-white text-sm tracking-widest uppercase font-body hover:bg-white hover:text-earth-900 transition-all duration-300"
-          >
-            Nous contacter
-          </a>
+      <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Texte -->
+        <div class="text-center lg:text-left">
+          <p class="font-body text-earth-800 text-xs tracking-[0.4em] uppercase mb-6 animate-[fadeInDown_1s_ease_0.2s_both]">
+            Accompagnatrice de tourisme équestre
+          </p>
+          <h1 class="font-heading text-earth-900 text-5xl sm:text-6xl lg:text-7xl leading-none mb-6 animate-[fadeInDown_1s_ease_0.4s_both]">
+            L'aventure<br>
+            <em class="italic text-gold-600">à cheval</em>
+          </h1>
+          <p class="font-body text-earth-800 text-lg sm:text-xl max-w-xl mx-auto lg:mx-0 mb-10 animate-[fadeInUp_1s_ease_0.6s_both]">
+            Randonnées, week-ends et stages à cheval depuis Violay, entre monts du Lyonnais et Forez.
+            Avec votre cheval ou l'un des miens, à votre rythme et en toute confiance.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start animate-[fadeInUp_1s_ease_0.8s_both]">
+            <a
+              routerLink="/"
+              fragment="activites"
+              class="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-earth-900 text-white text-sm tracking-widest uppercase font-body hover:bg-earth-700 transition-all duration-300 hover:gap-5"
+            >
+              Découvrir les activités
+              <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+            <a
+              routerLink="/"
+              fragment="gite"
+              class="inline-flex items-center justify-center gap-3 px-8 py-4 border border-earth-900/40 text-earth-900 text-sm tracking-widest uppercase font-body hover:bg-earth-900 hover:text-white transition-all duration-300"
+            >
+              Le gîte des Bleuets
+            </a>
+          </div>
         </div>
-      </div>
 
-      <!-- Scroll Indicator -->
-      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-[fadeIn_2s_ease_1.2s_both]">
-        <span class="font-body text-white/40 text-xs tracking-widest uppercase">Découvrir</span>
-        <div class="w-px h-12 bg-gradient-to-b from-white/40 to-transparent animate-[scrollLine_2s_ease-in-out_infinite]"></div>
+        <!-- Photo en arche -->
+        <div class="hidden sm:flex justify-center lg:justify-end animate-[fadeIn_1.4s_ease_0.6s_both]">
+          <div class="relative">
+            <img
+              src="images/photos/chloe-nini-plage.jpg"
+              alt="Chloé et sa jument Nini au galop sur la plage"
+              width="640" height="640"
+              class="w-72 h-96 lg:w-[22rem] lg:h-[28rem] object-cover rounded-t-full border-[6px] border-earth-50 shadow-2xl shadow-earth-900/30"
+            >
+            <span class="absolute -bottom-5 -left-6 bg-earth-900 text-peach-100 font-script text-2xl px-5 py-2 rotate-[-4deg] shadow-lg">
+              Nini &amp; Chloé
+            </span>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Intro Band -->
+    @if (stats.length) {
     <section class="bg-earth-900 py-6">
       <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-around gap-6 text-center">
         @for (stat of stats; track stat.label) {
@@ -77,6 +85,7 @@ import { RouterLink } from '@angular/router';
         }
       </div>
     </section>
+    }
   `,
   styles: [`
     @keyframes fadeInDown {
@@ -98,10 +107,5 @@ import { RouterLink } from '@angular/router';
   `],
 })
 export class HeroComponent {
-  stats = [
-    { value: '15+', label: "Années d'expérience" },
-    { value: '500+', label: 'Aventuriers comblés' },
-    { value: '12', label: 'Itinéraires uniques' },
-    { value: '100%', label: 'Évasion garantie' },
-  ];
+  stats = SITE_DATA.heroStats;
 }

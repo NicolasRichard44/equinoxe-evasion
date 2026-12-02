@@ -3,45 +3,40 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { isSectionVisible } from '../../data/sections';
+import { LogoComponent } from '../../shared/logo/logo.component';
 
 interface NavLink {
   label: string;
-  fragment: string;
+  fragment?: string; // absent : lien vers le haut de la page, URL sans ancre
   route: string;
 }
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, LogoComponent],
   template: `
     <header
       [class]="scrolled()
-        ? 'fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-[#3d2a1a]/95 backdrop-blur-md shadow-lg shadow-black/20'
-        : 'fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-transparent'"
+        ? 'fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-earth-900/95 backdrop-blur-md shadow-lg shadow-black/20'
+        : 'fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-earth-900'"
     >
       <nav class="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between h-20">
 
         <!-- Logo -->
-        <a routerLink="/" class="flex items-center gap-3 group">
-          <span class="text-2xl">🐎</span>
-          <div class="flex flex-col leading-tight">
-            <span class="font-heading text-xl font-semibold tracking-widest text-white group-hover:text-gold-400 transition-colors duration-300">
-              ÉQUINOXE
-            </span>
-            <span class="font-body text-xs tracking-[0.4em] text-white/60 uppercase">
-              Évasion
-            </span>
-          </div>
+        <a routerLink="/" (click)="scrollToTop()" aria-label="Equi'Noxe Évasion — accueil" class="transition-opacity duration-300 hover:opacity-85">
+          <app-logo />
         </a>
 
         <!-- Desktop Links -->
-        <ul class="hidden lg:flex items-center gap-8">
-          @for (link of navLinks; track link.fragment) {
+        <ul class="hidden xl:flex items-center gap-7">
+          @for (link of navLinks; track link.label) {
             <li>
               <a
                 [routerLink]="link.route"
-                [fragment]="link.fragment !== link.route.slice(1) ? link.fragment : undefined"
+                [fragment]="link.fragment"
+                (click)="!link.fragment && scrollToTop()"
                 class="font-body text-sm tracking-widest uppercase text-white/80 hover:text-gold-400 transition-colors duration-300 relative group"
               >
                 {{ link.label }}
@@ -52,11 +47,11 @@ interface NavLink {
         </ul>
 
         <!-- CTA -->
-        <div class="hidden lg:flex items-center gap-4">
+        <div class="hidden xl:flex items-center gap-4">
           <a
             routerLink="/"
             fragment="contact"
-            class="px-6 py-2.5 border border-gold-400 text-gold-400 text-sm tracking-widest uppercase font-body hover:bg-gold-400 hover:text-white transition-all duration-300"
+            class="px-6 py-2.5 border border-gold-400 text-gold-400 text-sm tracking-widest uppercase font-body hover:bg-gold-600 hover:border-gold-600 hover:text-white transition-all duration-300"
           >
             Réserver
           </a>
@@ -64,7 +59,7 @@ interface NavLink {
 
         <!-- Mobile Menu Button -->
         <button
-          class="lg:hidden flex flex-col gap-1.5 p-2"
+          class="xl:hidden flex flex-col gap-1.5 p-2"
           (click)="toggleMenu()"
           aria-label="Menu"
         >
@@ -77,14 +72,14 @@ interface NavLink {
       <!-- Mobile Menu -->
       <div
         [class]="mobileOpen()
-          ? 'lg:hidden bg-[#3d2a1a]/98 backdrop-blur-lg border-t border-white/10 px-6 py-8 flex flex-col gap-6 transition-all duration-300'
-          : 'lg:hidden max-h-0 overflow-hidden transition-all duration-300'"
+          ? 'xl:hidden bg-earth-900/98 backdrop-blur-lg border-t border-white/10 px-6 py-8 flex flex-col gap-6 transition-all duration-300'
+          : 'xl:hidden max-h-0 overflow-hidden transition-all duration-300'"
       >
-        @for (link of navLinks; track link.fragment) {
+        @for (link of navLinks; track link.label) {
           <a
             [routerLink]="link.route"
             [fragment]="link.fragment"
-            (click)="toggleMenu()"
+            (click)="toggleMenu(); !link.fragment && scrollToTop()"
             class="font-body text-base tracking-widest uppercase text-white/80 hover:text-gold-400 transition-colors duration-300"
           >
             {{ link.label }}
@@ -94,7 +89,7 @@ interface NavLink {
           routerLink="/"
           fragment="contact"
           (click)="toggleMenu()"
-          class="mt-2 px-6 py-3 border border-gold-400 text-gold-400 text-sm tracking-widest uppercase text-center hover:bg-gold-400 hover:text-white transition-all duration-300"
+          class="mt-2 px-6 py-3 border border-gold-400 text-gold-400 text-sm tracking-widest uppercase text-center hover:bg-gold-600 hover:border-gold-600 hover:text-white transition-all duration-300"
         >
           Réserver
         </a>
@@ -109,18 +104,27 @@ export class NavbarComponent {
   mobileOpen = signal(false);
 
   navLinks: NavLink[] = [
-    { label: 'Accueil', fragment: 'hero', route: '/' },
-    { label: 'Activités', fragment: 'activities', route: '/' },
-    { label: 'Nos Séjours', fragment: 'pricing', route: '/' },
-    { label: 'Galerie', fragment: 'gallery', route: '/' },
-    { label: 'Témoignages', fragment: 'testimonials', route: '/' },
+    { label: 'Accueil', route: '/' },
+    { label: 'Activités', fragment: 'activites', route: '/' },
+    { label: 'Qui sommes-nous', fragment: 'presentation', route: '/' },
+    { label: 'Le gîte', fragment: 'gite', route: '/' },
+    { label: 'Tarifs', fragment: 'sejours', route: '/' },
+    { label: 'Galerie', fragment: 'galerie', route: '/' },
+    { label: 'Témoignages', fragment: 'temoignages', route: '/' },
     { label: 'Contact', fragment: 'contact', route: '/' },
-  ];
+  ].filter((link) => isSectionVisible(link.fragment));
 
   @HostListener('window:scroll')
   onScroll(): void {
     if (isPlatformBrowser(this.platformId)) {
       this.scrolled.set(window.scrollY > 60);
+    }
+  }
+
+  /** Remonte en haut de page (le routeur ignore un clic vers l'URL déjà affichée). */
+  scrollToTop(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
 
