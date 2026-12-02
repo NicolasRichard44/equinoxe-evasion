@@ -1,5 +1,7 @@
 # Étape de build (Node + pnpm)
-FROM node:22-alpine AS build
+# Toujours exécutée sur l'architecture de la machine de build (pas d'émulation QEMU) :
+# le résultat est du HTML/JS/CSS statique, identique pour amd64 et arm64.
+FROM --platform=$BUILDPLATFORM node:22-alpine AS build
 WORKDIR /app
 RUN corepack enable
 COPY package.json pnpm-lock.yaml ./
