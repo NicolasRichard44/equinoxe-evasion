@@ -82,7 +82,7 @@ Le formulaire de contact (`src/app/components/contact/contact.component.ts`) env
 
 ### Docker sur le NAS (Caddy + tunnel Cloudflare)
 
-Chaque push sur `main` déclenche le workflow `.github/workflows/docker.yml`, qui construit l'image (amd64 et arm64) et la publie sur Docker Hub sous `nicolasrichard44/equinoxe-evasion:latest`. Il faut les secrets `DOCKER_USERNAME` et `DOCKER_PASSWORD` dans le dépôt GitHub.
+Chaque push sur `main` déclenche le workflow `.github/workflows/docker.yml`, qui construit l'image (amd64, l'architecture du NAS) et la publie sur Docker Hub sous `nicolasrichard44/equinoxe-evasion:latest`. Il faut les secrets `DOCKER_USERNAME` et `DOCKER_PASSWORD` dans le dépôt GitHub.
 
 L'image est multi-étapes : Node 22 + pnpm pour le build, puis nginx Alpine qui sert le site sur le port **3000** (config dans `docker/`, avec les mêmes en-têtes de sécurité et règles de cache que `netlify.toml`).
 
