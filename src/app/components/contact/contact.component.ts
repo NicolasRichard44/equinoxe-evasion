@@ -3,7 +3,9 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { SITE_DATA } from '../../data/site-data';
 
-const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/5d9533549929730f1f2387d3b6845d00';
+// À la première soumission, FormSubmit envoie un e-mail d'activation à cette adresse.
+// Une fois activé, on peut remplacer l'adresse par l'alias aléatoire fourni par FormSubmit.
+const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/equinoxe.evasion@gmail.com';
 
 interface ContactForm {
   firstName: string;

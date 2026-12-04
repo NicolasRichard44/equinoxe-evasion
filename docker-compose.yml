@@ -1,8 +1,0 @@
-# À utiliser sur le NAS : docker compose pull && docker compose up -d
-services:
-  equinoxe-evasion:
-    image: nicolasrichard44/equinoxe-evasion:latest
-    container_name: equinoxe-evasion
-    restart: unless-stopped
-    ports:
-      - "3001:3000"   # port du NAS -> port du conteneur (3000 est déjà pris par mon-site)
