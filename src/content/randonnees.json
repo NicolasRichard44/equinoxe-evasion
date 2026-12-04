@@ -1,3 +1,14 @@
 {
-  "hikes": []
+  "hikes": [
+    {
+      "title": "Test",
+      "startDate": "2026-12-18",
+      "endDate": "2026-12-06",
+      "location": "Violay",
+      "level": "débutant",
+      "price": "30 €",
+      "status": "open",
+      "description": "Rando test"
+    }
+  ]
 }
