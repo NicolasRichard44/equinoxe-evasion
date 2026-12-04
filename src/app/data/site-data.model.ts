@@ -1,7 +1,9 @@
 /**
  * Contenu du site qui dépend de l'environnement.
  *
- * - `site-data.ts`             : contenu réel, utilisé en production.
+ * - `site-data.ts`             : contenu réel, utilisé en production. Il est lu
+ *                                depuis les fichiers JSON de `src/content/`,
+ *                                modifiables via l'interface /admin (Sveltia CMS).
  * - `site-data.development.ts` : données factices pour tester le rendu,
  *                                substitué via `fileReplacements` (angular.json)
  *                                en configuration `development` uniquement.
@@ -50,6 +52,32 @@ export interface FaqItem {
   answer: string;
 }
 
+/** Carte « aventure » de la section Activités. */
+export interface Activity {
+  title: string;
+  description: string;
+  duration: string;
+  level: string;
+  image: string;
+  tag: string;
+}
+
+export type HikeStatus = 'open' | 'few' | 'full' | 'cancelled';
+
+/** Sortie programmée, affichée dans le calendrier. */
+export interface Hike {
+  title: string;
+  /** Date de début, au format AAAA-MM-JJ. */
+  startDate: string;
+  /** Date de fin (sorties sur plusieurs jours), au format AAAA-MM-JJ. */
+  endDate?: string;
+  location: string;
+  level?: string;
+  price?: string;
+  description?: string;
+  status: HikeStatus;
+}
+
 export interface SiteData {
   contact: {
     address: string | null;
@@ -64,4 +92,8 @@ export interface SiteData {
   packages: Package[];
   /** Questions fréquentes. */
   faqs: FaqItem[];
+  /** Cartes de la section Activités. */
+  activities: Activity[];
+  /** Sorties du calendrier (les sorties passées sont masquées automatiquement). */
+  hikes: Hike[];
 }

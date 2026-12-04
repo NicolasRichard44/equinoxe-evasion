@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Administration · Equi'Noxe Évasion</title>
+  </head>
+  <body>
+    <!--
+      Sveltia CMS, version figée + empreinte SRI : le navigateur refuse le script
+      s'il a été modifié sur le CDN. Pour mettre à jour : changer la version ici
+      et dans le $schema de config.yml, puis recalculer l'empreinte avec
+        curl -sL https://unpkg.com/@sveltia/cms@X.Y.Z/dist/sveltia-cms.js | openssl dgst -sha384 -binary | openssl base64 -A
+      Si la CSP recommandée change (https://sveltiacms.app/docs/security),
+      la reporter dans docker/admin-security-headers.conf.
+    -->
+    <script
+      src="https://unpkg.com/@sveltia/cms@5.2.0/dist/sveltia-cms.js"
+      integrity="sha384-exqgRNOZ05hPzBbkkBymSA/beIgKyQvtZ1V/mpLHECq5xKF7FP0Ds0RSkuuCqlnu"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

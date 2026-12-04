@@ -101,6 +101,7 @@ export class FooterComponent {
   navLinks: { label: string; route: string; fragment?: string }[] = [
     { label: 'Accueil', route: '/' },
     { label: 'Activités', route: '/', fragment: 'activites' },
+    { label: 'Calendrier', route: '/', fragment: 'calendrier' },
     { label: 'Qui sommes-nous', route: '/', fragment: 'presentation' },
     { label: 'Le gîte des Bleuets', route: '/', fragment: 'gite' },
     { label: 'Galerie', route: '/', fragment: 'galerie' },
@@ -111,10 +112,7 @@ export class FooterComponent {
   ].filter((link) => isSectionVisible(link.fragment));
 
   activityLinks = [
-    'Balades et randonnées accompagnées',
-    'Randonnée mountain trail',
-    'Week-ends randonnée en itinérance',
-    'Stage : randonner en autonomie',
+    ...SITE_DATA.activities.map((activity) => activity.title),
     'Gîte et accueil de cavaliers',
   ];
 

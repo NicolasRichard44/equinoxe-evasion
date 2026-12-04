@@ -1,0 +1,15 @@
+{
+  "contact": {
+    "address": "Violay (Loire), entre monts du Lyonnais et Forez",
+    "phone": null,
+    "email": "equinoxe.evasion@gmail.com"
+  },
+  "heroStats": [],
+  "testimonials": [],
+  "badges": [],
+  "socials": [
+    { "name": "Instagram", "icon": "▣", "url": "https://www.instagram.com/equi_noxe_evasion/" }
+  ],
+  "packages": [],
+  "faqs": []
+}

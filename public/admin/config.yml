@@ -1,0 +1,184 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@5.2.0/schema/sveltia-cms.json
+#
+# Configuration de l'interface d'administration (Sveltia CMS).
+# Chaque « Publier » crée un commit sur la branche main : la CI reconstruit
+# alors l'image Docker, puis le NAS la récupère.
+
+backend:
+  name: github
+  repo: NicolasRichard44/equinoxe-evasion
+  branch: main
+  commit_messages:
+    create: 'Contenu : création de {{collection}} « {{slug}} »'
+    update: 'Contenu : mise à jour de {{collection}} « {{slug}} »'
+    delete: 'Contenu : suppression de {{collection}} « {{slug}} »'
+    uploadMedia: 'Contenu : ajout de la photo {{path}}'
+    deleteMedia: 'Contenu : suppression de la photo {{path}}'
+
+site_url: https://equinoxe-evasion.fr
+
+# Photos envoyées depuis l'interface : rangées avec les photos existantes.
+media_folder: public/images/photos
+public_folder: /images/photos
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 15000000
+      # Les photos de téléphone sont converties et réduites avant l'envoi.
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2000
+          height: 2000
+
+collections:
+  # ─── Calendrier ──────────────────────────────────────────────────────────
+  - name: calendrier
+    label: Calendrier
+    icon: event
+    description: Les sorties programmées. Les sorties passées disparaissent du site automatiquement.
+    files:
+      - name: randonnees
+        label: Sorties programmées
+        file: src/content/randonnees.json
+        format: json
+        fields:
+          - name: hikes
+            label: Sorties
+            label_singular: Sortie
+            widget: list
+            required: false
+            summary: "{{fields.startDate | date('DD/MM/YYYY')}} · {{fields.title}}"
+            fields:
+              - { name: title, label: Titre, widget: string }
+              - name: startDate
+                label: Date de début
+                widget: datetime
+                time_format: false
+                format: YYYY-MM-DD
+              - name: endDate
+                label: Date de fin
+                hint: Seulement pour une sortie sur plusieurs jours.
+                widget: datetime
+                time_format: false
+                format: YYYY-MM-DD
+                required: false
+              - { name: location, label: Lieu / départ, widget: string }
+              - { name: level, label: Niveau, widget: string, required: false, hint: 'Ex. « Tous niveaux », « À l’aise aux 3 allures »' }
+              - { name: price, label: Tarif, widget: string, required: false, hint: 'Ex. « 45 € » ou « 260 € (gîte compris) »' }
+              - name: status
+                label: Places
+                widget: select
+                default: open
+                options:
+                  - { label: Places disponibles, value: open }
+                  - { label: Dernières places, value: few }
+                  - { label: Complet, value: full }
+                  - { label: Annulée, value: cancelled }
+              - { name: description, label: Description, widget: text, required: false }
+
+  # ─── Contenu du site ─────────────────────────────────────────────────────
+  - name: contenu
+    label: Contenu du site
+    icon: description
+    files:
+      - name: activites
+        label: Activités (cartes « Les aventures »)
+        file: src/content/activites.json
+        format: json
+        fields:
+          - name: activities
+            label: Activités
+            label_singular: Activité
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { name: title, label: Titre, widget: string }
+              - { name: tag, label: Étiquette, widget: string, hint: 'Petit badge sur la photo, ex. « Week-end »' }
+              - { name: description, label: Description, widget: text }
+              - { name: duration, label: Durée, widget: string }
+              - { name: level, label: Niveau / public, widget: string }
+              - { name: image, label: Photo, widget: image, choose_url: false }
+
+      - name: infos
+        label: Coordonnées, FAQ et tarifs
+        file: src/content/site.json
+        format: json
+        fields:
+          - name: contact
+            label: Coordonnées
+            widget: object
+            hint: Laisser un champ vide pour le masquer sur le site.
+            fields:
+              - { name: address, label: Adresse, widget: string, required: false }
+              - { name: phone, label: Téléphone, widget: string, required: false }
+              - { name: email, label: E-mail, widget: string, required: false }
+          - name: socials
+            label: Réseaux sociaux
+            label_singular: Réseau
+            widget: list
+            required: false
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Nom, widget: string }
+              - { name: icon, label: Icône (caractère), widget: string }
+              - { name: url, label: Lien, widget: string }
+          - name: faqs
+            label: Questions fréquentes
+            label_singular: Question
+            widget: list
+            required: false
+            hint: Section masquée sur le site tant qu'elle est vide.
+            summary: '{{fields.question}}'
+            fields:
+              - { name: question, label: Question, widget: string }
+              - { name: answer, label: Réponse, widget: text }
+          - name: packages
+            label: Formules et tarifs
+            label_singular: Formule
+            widget: list
+            required: false
+            hint: Section masquée sur le site tant qu'elle est vide.
+            summary: '{{fields.name}} · {{fields.price}}'
+            fields:
+              - { name: name, label: Nom, widget: string }
+              - { name: subtitle, label: Sous-titre, widget: string }
+              - { name: price, label: Prix, widget: string }
+              - { name: period, label: Période, widget: string, hint: 'Ex. « / personne »' }
+              - { name: description, label: Description, widget: text }
+              - { name: features, label: Ce qui est inclus, widget: list, field: { name: feature, label: Élément, widget: string } }
+              - { name: cta, label: Texte du bouton, widget: string }
+              - { name: highlighted, label: Mettre en avant, widget: boolean, default: false }
+              - { name: tag, label: Étiquette, widget: string, required: false }
+          - name: testimonials
+            label: Témoignages
+            label_singular: Témoignage
+            widget: list
+            required: false
+            hint: Uniquement de vrais clients, avec leur accord. Section masquée tant qu'elle est vide.
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Nom, widget: string }
+              - { name: location, label: Ville, widget: string }
+              - { name: activity, label: Activité suivie, widget: string }
+              - { name: text, label: Témoignage, widget: text }
+              - { name: rating, label: Note (sur 5), widget: number, value_type: int, min: 1, max: 5, default: 5 }
+              - { name: avatar, label: Photo, widget: image, choose_url: false }
+          - name: badges
+            label: Badges (sous les témoignages)
+            label_singular: Badge
+            widget: list
+            required: false
+            fields:
+              - { name: icon, label: Icône (caractère), widget: string }
+              - { name: label, label: Texte, widget: string }
+          - name: heroStats
+            label: Chiffres clés (bandeau d'accueil)
+            label_singular: Chiffre
+            widget: list
+            required: false
+            fields:
+              - { name: value, label: Valeur, widget: string }
+              - { name: label, label: Libellé, widget: string }

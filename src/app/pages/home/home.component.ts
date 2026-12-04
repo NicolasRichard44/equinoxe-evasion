@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { HeroComponent } from '../../components/hero/hero.component';
 import { ActivitiesComponent } from '../../components/activities/activities.component';
+import { CalendarComponent } from '../../components/calendar/calendar.component';
 import { GalleryComponent } from '../../components/gallery/gallery.component';
 import { TestimonialsComponent } from '../../components/testimonials/testimonials.component';
 import { PricingComponent } from '../../components/pricing/pricing.component';
@@ -16,6 +17,7 @@ import { isSectionVisible } from '../../data/sections';
   imports: [
     HeroComponent,
     ActivitiesComponent,
+    CalendarComponent,
     GalleryComponent,
     TestimonialsComponent,
     PricingComponent,
@@ -28,6 +30,7 @@ import { isSectionVisible } from '../../data/sections';
     <main>
       <app-hero />
       <app-activities />
+      <app-calendar />
       <app-presentation />
       <app-gite />
       <app-gallery />

@@ -1,9 +1,66 @@
-import { SiteData } from './site-data.model';
+import { Hike, SiteData } from './site-data.model';
+import activitiesFile from '../../content/activites.json';
 
 /**
  * Données FACTICES, chargées uniquement en développement (`pnpm start`).
  * Elles ne sont jamais incluses dans le build de production.
+ * Les activités, elles, sont les vraies (fichier JSON partagé avec la production).
  */
+
+/** Date au format AAAA-MM-JJ, décalée de `days` jours par rapport à aujourd'hui. */
+const inDays = (days: number): string => {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+};
+
+/** Sorties factices relatives à aujourd'hui, pour toujours avoir un calendrier rempli. */
+const FAKE_HIKES: Hike[] = [
+  {
+    title: 'Sortie passée (ne doit pas apparaître)',
+    startDate: inDays(-10),
+    location: 'Violay',
+    status: 'open',
+  },
+  {
+    title: 'Balade découverte des crêtes',
+    startDate: inDays(4),
+    location: 'Départ du gîte, Violay',
+    level: 'Tous niveaux',
+    price: '45 €',
+    description: 'Une demi-journée tranquille sur les chemins autour de Violay, pause goûter au sommet.',
+    status: 'open',
+  },
+  {
+    title: 'Week-end mountain trail',
+    startDate: inDays(12),
+    endDate: inDays(13),
+    location: 'Violay — tour Matagrin',
+    level: 'À l’aise aux 3 allures',
+    price: '260 €',
+    description: 'Deux jours de randonnée avec nuit au gîte et chevaux en paddock.',
+    status: 'few',
+  },
+  {
+    title: 'Stage : randonner en autonomie',
+    startDate: inDays(26),
+    endDate: inDays(27),
+    location: 'Violay',
+    level: 'Avec votre cheval',
+    status: 'full',
+  },
+  {
+    title: 'Randonnée en Charolais',
+    startDate: inDays(41),
+    endDate: inDays(43),
+    location: 'Charolais',
+    level: 'Cavaliers confirmés',
+    price: '390 €',
+    status: 'cancelled',
+  },
+];
+
 export const SITE_DATA: SiteData = {
   contact: {
     address: '123 Chemin des Écuries, 12345 Nature-sur-Bois',
@@ -143,4 +200,6 @@ export const SITE_DATA: SiteData = {
       answer: "Cela dépend de la formule choisie. La formule Découverte inclut une collation. La formule Aventure comprend hébergement en gîte de charme ou bivouac et tous les repas du terroir. La formule Premium propose un hébergement haut de gamme avec restauration gastronomique.",
     },
   ],
+  activities: activitiesFile.activities,
+  hikes: FAKE_HIKES,
 };

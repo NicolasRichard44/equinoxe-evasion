@@ -22,7 +22,7 @@ interface NavLink {
         ? 'fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-earth-900/95 backdrop-blur-md shadow-lg shadow-black/20'
         : 'fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-earth-900'"
     >
-      <nav class="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between h-20">
+      <nav class="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between gap-8 h-20">
 
         <!-- Logo -->
         <a routerLink="/" (click)="scrollToTop()" aria-label="Equi'Noxe Évasion — accueil" class="transition-opacity duration-300 hover:opacity-85">
@@ -30,14 +30,14 @@ interface NavLink {
         </a>
 
         <!-- Desktop Links -->
-        <ul class="hidden xl:flex items-center gap-7">
+        <ul class="hidden xl:flex items-center gap-4 2xl:gap-7">
           @for (link of navLinks; track link.label) {
             <li>
               <a
                 [routerLink]="link.route"
                 [fragment]="link.fragment"
                 (click)="!link.fragment && scrollToTop()"
-                class="font-body text-sm tracking-widest uppercase text-white/80 hover:text-gold-400 transition-colors duration-300 relative group"
+                class="font-body text-sm tracking-wider 2xl:tracking-widest uppercase whitespace-nowrap text-white/80 hover:text-gold-400 transition-colors duration-300 relative group"
               >
                 {{ link.label }}
                 <span class="absolute -bottom-1 left-0 w-0 h-px bg-gold-400 group-hover:w-full transition-all duration-300"></span>
@@ -106,6 +106,7 @@ export class NavbarComponent {
   navLinks: NavLink[] = [
     { label: 'Accueil', route: '/' },
     { label: 'Activités', fragment: 'activites', route: '/' },
+    { label: 'Calendrier', fragment: 'calendrier', route: '/' },
     { label: 'Qui sommes-nous', fragment: 'presentation', route: '/' },
     { label: 'Le gîte', fragment: 'gite', route: '/' },
     { label: 'Tarifs', fragment: 'sejours', route: '/' },

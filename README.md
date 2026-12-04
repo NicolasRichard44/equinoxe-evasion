@@ -65,46 +65,32 @@ Le site est servi sur <http://localhost:4200/> et se recharge automatiquement à
 
 ## Contenu de développement et de production
 
-Les contenus à remplir avec de vraies informations (coordonnées, chiffres clés, témoignages, badges, réseaux sociaux, tarifs, FAQ) sont centralisés dans `src/app/data/` :
+Les contenus modifiables (activités, calendrier des sorties, coordonnées, réseaux sociaux, FAQ, tarifs, témoignages, chiffres clés) sont des fichiers JSON dans `src/content/`, modifiables à la main ou via l'interface `/admin` :
+
+| Fichier | Contenu |
+|---|---|
+| `src/content/randonnees.json` | Sorties du calendrier (les sorties passées sont masquées automatiquement) |
+| `src/content/activites.json` | Cartes de la section « Les aventures » |
+| `src/content/site.json` | Coordonnées, réseaux sociaux, FAQ, tarifs, témoignages, badges, chiffres clés |
+
+Ils sont chargés par `src/app/data/` :
 
 | Fichier | Utilisé par | Contenu |
 |---|---|---|
-| `site-data.ts` | `pnpm build` (production) | Informations réelles uniquement |
-| `site-data.development.ts` | `pnpm start` (développement) | Données factices pour tester le rendu |
+| `site-data.ts` | `pnpm build` (production) | Lit les fichiers JSON : informations réelles uniquement |
+| `site-data.development.ts` | `pnpm start` (développement) | Données factices pour tester le rendu (activités réelles, sorties factices datées par rapport à aujourd'hui) |
+
+Le typage est vérifié au build : un JSON mal formé fait échouer la CI, et la version en ligne n'est pas remplacée.
 
 Le remplacement est fait par `fileReplacements` dans `angular.json` : les données factices ne sont jamais incluses dans le build de production. Une liste vide ou une valeur `null` masque l'élément sur le site (par exemple, sans témoignages, tarifs ou FAQ, la section et ses liens de navigation disparaissent).
 
-## Formulaire de contact
-
-Le formulaire de contact (`src/app/components/contact/contact.component.ts`) envoie les messages via le service [FormSubmit](https://formsubmit.co/). Aucun serveur ni configuration n'est nécessaire pour qu'il fonctionne.
-
 ## Déploiement
 
-### Docker sur le NAS (Caddy + tunnel Cloudflare)
+### Image Docker
 
-Chaque push sur `main` déclenche le workflow `.github/workflows/docker.yml`, qui construit l'image (amd64, l'architecture du NAS) et la publie sur Docker Hub sous `nicolasrichard44/equinoxe-evasion:latest`. Il faut les secrets `DOCKER_USERNAME` et `DOCKER_PASSWORD` dans le dépôt GitHub.
+Chaque push sur `main` déclenche le workflow `.github/workflows/docker.yml`, qui construit l'image (amd64) et la publie sur Docker Hub sous `nicolasrichard44/equinoxe-evasion:latest`. Il faut les secrets `DOCKER_USERNAME` et `DOCKER_PASSWORD` dans le dépôt GitHub.
 
 L'image est multi-étapes : Node 22 + pnpm pour le build, puis nginx Alpine qui sert le site sur le port **3000** (config dans `docker/`, avec les mêmes en-têtes de sécurité et règles de cache que `netlify.toml`).
-
-Sur le NAS, avec le `docker-compose.yml` du dépôt (le site est exposé sur le port 3001) :
-
-```bash
-docker compose pull && docker compose up -d
-```
-
-Ou sans compose :
-
-```bash
-docker run -d --name equinoxe-evasion --restart unless-stopped -p 3001:3000 nicolasrichard44/equinoxe-evasion:latest
-```
-
-Puis dans le `Caddyfile` (le tunnel Cloudflare pointant vers Caddy) :
-
-```
-equinoxe-evasion.fr, www.equinoxe-evasion.fr {
-    reverse_proxy <ip-du-nas>:3001
-}
-```
 
 Pour construire l'image en local : `docker build -t equinoxe-evasion .` puis `docker run -p 3000:3000 equinoxe-evasion`.
 
@@ -146,13 +132,15 @@ En production (`NODE_ENV=production`), le serveur sert aussi les fichiers de `di
 ## Structure du projet
 
 ```
-├── public/                 Fichiers statiques (favicons, robots.txt, sitemap, image de partage, images/photos/ issues d’Instagram)
+├── public/                 Fichiers statiques (favicons, robots.txt, sitemap, image de partage, images/photos/)
+│   └── admin/              Interface d'administration (Sveltia CMS)
 ├── server/                 Serveur Express optionnel (API /api/contact)
 ├── src/
+│   ├── content/            Contenu modifiable (JSON, édité via /admin)
 │   ├── app/
 │   │   ├── components/     Sections du site (accueil, activités, présentation, gîte, galerie, tarifs, FAQ, contact…)
 │   │   ├── pages/home/     Page d'accueil (chargée en lazy loading)
-│   │   ├── data/           Contenu du site (réel en prod, factice en dev)
+│   │   ├── data/           Chargement et typage du contenu (réel en prod, factice en dev)
 │   │   ├── shared/         Directives partagées (animation d'apparition au scroll)
 │   │   ├── app.config.ts   Configuration de l'application
 │   │   └── app.routes.ts   Routes

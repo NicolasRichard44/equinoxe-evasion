@@ -1,14 +1,6 @@
 import { Component } from '@angular/core';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
-
-interface Activity {
-  title: string;
-  description: string;
-  duration: string;
-  level: string;
-  image: string;
-  tag: string;
-}
+import { SITE_DATA } from '../../data/site-data';
 
 @Component({
   selector: 'app-activities',
@@ -27,7 +19,7 @@ interface Activity {
             Les <em class="italic text-gold-600">aventures</em>
           </h2>
           <p class="font-body text-earth-600 text-lg max-w-2xl mx-auto font-light">
-            Des randonnées en petit groupe, avec votre cheval ou l'un des miens, dans le respect des équidés et avec bienveillance. Les dates sont annoncées sur Instagram, et je propose aussi des sorties à la demande.
+            Des randonnées en petit groupe, avec votre cheval ou l'un des miens, dans le respect des équidés et avec bienveillance. Les prochaines dates sont dans le calendrier ci-dessous et annoncées sur Instagram, et je propose aussi des sorties à la demande.
           </p>
           <div class="w-16 h-px bg-gold-400 mx-auto mt-8"></div>
         </div>
@@ -110,39 +102,6 @@ interface Activity {
   `,
 })
 export class ActivitiesComponent {
-  // D'après les publications Instagram : à faire valider par Chloé.
-  activities: Activity[] = [
-    {
-      title: 'Balades et randonnées accompagnées',
-      description: "Une demi-journée ou une journée sur les chemins autour de Violay, avec votre cheval ou l'un des miens. Sorties à la demande, seul, entre amis ou en famille.",
-      duration: 'Demi-journée ou journée',
-      level: 'Selon votre niveau',
-      image: 'images/photos/balade-foret.jpg',
-      tag: 'À la demande',
-    },
-    {
-      title: 'Randonnée mountain trail',
-      description: "Deux jours de randonnée depuis Violay : passage par la tour Matagrin (1 004 m, vue à 360°), parcours de mountain trail et pause au bord d'un étang. Nuit au gîte, chevaux en paddock.",
-      duration: '2 jours',
-      level: 'Petit groupe',
-      image: 'images/photos/rando-chemin.jpg',
-      tag: 'Week-end',
-    },
-    {
-      title: 'Week-ends randonnée en itinérance',
-      description: "Des parcours roulants et de jolis points de vue, une soirée conviviale avec dégustation de produits régionaux et une nuit dans un gîte de charme, comme en Charolais.",
-      duration: '2 jours',
-      level: 'À l’aise aux 3 allures',
-      image: 'images/photos/chloe-nini-pre.jpg',
-      tag: 'Itinérance',
-    },
-    {
-      title: 'Stage : randonner en autonomie',
-      description: "Deux jours pour partir sereinement avec son cheval : sécurité, préparation physique du cheval, lecture de carte, préparation de l'itinéraire et choix du matériel. Venez avec votre cheval, nuit possible au gîte.",
-      duration: '2 jours',
-      level: 'Pour oser partir',
-      image: 'images/photos/complicite-pre.jpg',
-      tag: 'Formation',
-    },
-  ];
+  // Modifiable via /admin (fichier src/content/activites.json).
+  activities = SITE_DATA.activities;
 }
