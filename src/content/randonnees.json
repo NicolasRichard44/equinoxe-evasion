@@ -1,7 +1,7 @@
 {
   "hikes": [
     {
-      "title": "Test",
+      "title": "Test modif",
       "startDate": "2026-12-18",
       "endDate": "2026-12-06",
       "location": "Violay",
@@ -9,6 +9,16 @@
       "price": "30 €",
       "status": "open",
       "description": "Rando test"
+    },
+    {
+      "title": "Test ajout",
+      "startDate": "2026-12-22",
+      "endDate": "2026-12-28",
+      "location": "Nantes",
+      "level": "Expert",
+      "price": "260 €",
+      "status": "few",
+      "description": "Rando expert test"
     }
   ]
 }
